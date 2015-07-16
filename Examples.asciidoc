@@ -2,8 +2,6 @@
 :toc:
 :toc-placement: preamble
 
-toc::[]
-
 == Example One
 
 === Point 1
