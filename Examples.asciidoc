@@ -1,4 +1,5 @@
 = Examples
+:toc:
 
 == Example One
 
