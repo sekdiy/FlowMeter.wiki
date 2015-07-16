@@ -1,5 +1,6 @@
 = Examples
 :toc:
+:toc-placement: preamble
 
 == Example One
 
