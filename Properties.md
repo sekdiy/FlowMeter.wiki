@@ -1,13 +1,14 @@
 <!-- TOC depth:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Flow Meter Properties](#flow-meter-properties)
-- [Capacity](#capacity)
+- [Flow sensor properties](#flow-sensor-properties)
+- [Capaciy](#capaciy)
 - [K-Factor](#k-factor)
 - [M-Factor](#m-factor)
 - [Turndown ratio](#turndown-ratio)
+
 <!-- /TOC -->
 
-# Flow Meter Properties
+# Flow sensor properties
 
 There's a structure **FlowSensorProperties** in the library that you can use to customize the **FlowMeter** for your flow sensor:
 
@@ -21,7 +22,7 @@ typedef struct {
 
 A default set of properties is supplied in order to get you started.
 
-# Capacity
+# Capaciy
 
 One quality of a flow sensor is it's **capacity**, i.e. the maximum flow that it is able to handle without stalling or failing.
 

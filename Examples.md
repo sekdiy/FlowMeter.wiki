@@ -38,7 +38,9 @@ void loop() {
 }
 ```
 
-In the above example, a flow sensor is assumed to be connected to the `INT0` pin. The corresponding object `Meter` is updated every `period` (in milliseconds, e.g. 1000ms) within the helper function `MeterISR`.
+In the above example, a flow sensor is assumed to be connected to the `INT0` pin. The corresponding object `Meter` is updated every `period` (in milliseconds, e.g. 1000ms).
+
+So ever measurement `period`, the current *flow rate* and the total *volume* are printed out.
 
 See the complete source code of the [**Simple**](https://github.com/sekdiy/FlowMeter/blob/master/examples/Simple/Simple.ino) example (included with the library) for more.
 
@@ -71,6 +73,6 @@ The flow rate varies between 0 and `capacity` with updates after up to five seco
 After running the simulation for a while, the average flow rate settles around `capacity/2` and the average error converges towards 0 (since the `mFactor` array has a mean value of 1).
 You can of course play with the values in `MySensor` to see how this changes the behaviour.
 
-See the description of flow sensor [properties](Properties#flow-meter-properties) for the math and the [calibration how-to] (Properties#how-to-calibrate-your-own-sensor) for the motivation. 
+See the description of flow sensor [properties](Properties#flow-meter-properties) for the math and the [calibration how-to] (Properties#how-to-calibrate-your-own-sensor) for the motivation.
 
 The complete source code of the [**Simulation**](https://github.com/sekdiy/FlowMeter/blob/master/examples/Simulator/Simulator.ino) example is included with this library.
