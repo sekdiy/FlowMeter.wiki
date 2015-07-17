@@ -16,7 +16,7 @@ It's easy to calibrate yourself. Preferrably you'd do this after installing the 
 It is mandatory that you select **ten evenly spaced points**, as this is how calibration operates in the **FlowMeter** library.
 Try to span the whole flow range that is relevant to your application.
 
-Create a value table in which you record all the data. Use this table to derive the meter calibration (*M-Factor*) values as explained on the [properties](Properties#m-factor) page.
+Create a value table in which you record all the data. Use it to derive the meter calibration (*M-Factor*) values as explained on the [properties](Properties#m-factor) page.
 
 A possible template could look like this, your values will vary:
 
