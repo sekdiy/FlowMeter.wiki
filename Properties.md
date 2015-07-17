@@ -54,7 +54,7 @@ Please see the [Simulation](https://github.com/sekdiy/FlowMeter/blob/master/exam
 
 # Capacity
 
-One quality of a flow sensor is it's **capacity**, i.e. the maximum flow that it is able to handle without stalling or failing.
+One quantity of a flow sensor is it's **capacity**, i.e. the maximum flow that it is able to handle without stalling or failing.
 
 Sometimes the usable capacity of a sensor is smaller than its mechanical capabilities would suggest. See the [turndown ratio](#turndown-ratio) section for details.
 
@@ -62,7 +62,7 @@ The **FlowMeter** stores the sensor capacity in the `capacity` field of its `Flo
 
 # K-Factor
 
-This is the most important quality of the flow sensor you use.
+This is the most important quantity of the flow sensor you use.
 
 In theory a flow sensor (as considered in this library) converts a frequency into a flow rate.
 
@@ -72,6 +72,8 @@ The conversion factor between frequency *f* and flow rate *Q* is called the **K-
 KF = f / Q
  Q = f / KF
 ```
+
+Some manufacturers state the K-Factor as the number of pulses per volume (e.g. *pulses/liter*), not as a frequency (e.g. *Hz per liter/min*). A conversion between these two quantities is possible by dividing the pulses per volume by *60* (e.g. *s/min*): `1 (pulse/l) / 60 (s/min) = 1 (pulse/s) / (l/min)`. If you deal with more than one [unit of measure](#unit-of-measure), don't forget to take care of proper conversion.
 
 The **FlowMeter** stores the K-Factor in the `kFactor` field of its `FlowSensorProperties` structure.
 
