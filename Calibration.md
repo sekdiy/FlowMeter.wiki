@@ -2,9 +2,9 @@
 
 It's easy to calibrate yourself. Preferrably you'd do this after installing the sensor into your project. The flow meter then benefits from increased precision within the flow range of your application. But you can also use the procedure in order to select a certain sensor from different specimen.
 
-1. Load the [Calibration](examples/Calibration/Calibration.ino) example into your Arduino and hook up your flow sensor.
+1. Load the [Calibration](https://github.com/sekdiy/FlowMeter/blob/master/examples/Calibration/Calibration.ino) example (in the folder `examples/`) into your Arduino and hook up your flow sensor.
 2. Take a measuring cup, a bucket with scale or any suitable container of known size (depending on the flow rates you expect).
-3. Enter your application's maximum flow rate (a.k.a. `capacity`) and the sensor's `kFactor` (as explained [above](#simulation-example)) into the line where `MySensor` is defined.
+3. Enter your application's maximum flow rate (a.k.a. `capacity`) and the sensor's `kFactor` into the line where `MySensor` is defined (see [example](Examples.md#simulation-example)).
 3. Apply flow and dial in a flow rate. Adjust until you get a stable reading.
 4. Reset the Arduino and start filling your measurement container.
 5. Once it's full (or filled to a reproducible level), take note of the current flow rate,
