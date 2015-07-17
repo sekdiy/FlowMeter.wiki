@@ -24,7 +24,7 @@ The flow rate vs. frequency diagram shows two slightly different specimen of the
 
 Source: [Ultisolar](http://ultisensor.com/post/G1-Hall-Effect-Flow-Sensor-USN-HS10TA-1-60Lmin.html)
 
-![FS400A](/doc/USN-HS10TA.jpg)
+![FS400A](images/USN-HS10TA.jpg)
 
 This sensor is similar to the FS300A.
 Suitable for irrigation and wherever precision isn't crucial.

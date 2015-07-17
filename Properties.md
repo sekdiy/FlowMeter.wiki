@@ -96,7 +96,7 @@ Q_corrected = f / (KF / MF)
 
 The **FlowMeter** stores the M-Factor in the `mFactor` field of its `FlowSensorProperties` structure. It can take ten data points, namely the deciles *0-10%* to *90-100%* of the sensor's `capacity` value.
 
-If you don't provide individual `mFactor` values with your custom `FlowSensorProperties`, simply fill in the unity factor *1.0*.
+If you don't provide individual `mFactor` values with your custom `FlowSensorProperties`, simply fill in the unity factor *1*.
 
 # Turndown ratio
 
