@@ -1,4 +1,13 @@
-## Flow Meter Properties
+<!-- TOC depth:6 withLinks:1 updateOnSave:1 orderedList:0 -->
+
+- [Flow Meter Properties](#flow-meter-properties)
+- [Capacity](#capacity)
+- [K-Factor](#k-factor)
+- [M-Factor](#m-factor)
+- [Turndown ratio](#turndown-ratio)
+<!-- /TOC -->
+
+# Flow Meter Properties
 
 There's a structure **FlowSensorProperties** in the library that you can use to customize the **FlowMeter** for your flow sensor:
 
@@ -12,7 +21,7 @@ typedef struct {
 
 A default set of properties is supplied in order to get you started.
 
-#### Capacity
+# Capacity
 
 One quality of a flow sensor is it's **capacity**, i.e. the maximum flow that it is able to handle without stalling or failing.
 
@@ -20,7 +29,7 @@ Sometimes the usable capacity of a sensor is smaller than its mechanical capabil
 
 The **FlowMeter** stores the sensor capacity in the `capacity` field of a `FlowSensorProperties` structure.
 
-#### K-Factor
+# K-Factor
 
 This is the most important quality of the flow sensor you use.
 
@@ -35,7 +44,7 @@ KF = f / Q
 
 The **FlowMeter** stores the K-Factor in the `kFactor` field of a `FlowSensorProperties` structure.
 
-#### M-Factor <a id="m-factor"></a>
+# M-Factor
 
 Practical flow sensors are non-ideal in that their output signal contains nonlinearities.
 
@@ -58,7 +67,7 @@ The **FlowMeter** stores the M-Factor in the `mFactor` field of a `FlowSensorPro
 
 If you don't provide individual `mFactor` values with your custom `FlowSensorProperties`, simply fill in the unity factor *1.0*.
 
-#### Turndown ratio <a id="turndown-ratio"></a>
+# Turndown ratio
 
 The [turndown ratio](https://en.wikipedia.org/wiki/Turndown_ratio#Flow_meters) can be referred to as the "rangeability" of a sensor. It describes the ratio between maximum and minimum flow rates at which the sensor can still deliver a usable signal.
 
@@ -69,19 +78,3 @@ turndown ratio = Q_max / Q_min
 The turndown ratio of a typical flow meter can be  [assumed](https://en.wikipedia.org/wiki/Turndown_ratio#Typical_turndown_ratio_of_various_meter_types) as approximately 10:1.
 
 You should consider this when choosing a flow sensor for your purpose. As a general rule, refrain from using a sensor at its absolute maximum or minimum flow rate if you expect reliable results.
-
-<!--- source: various online finds
-#### Accuracy (% RD vs. % FS)
-
-A *%*RD* accuracy rating indicates an error referred to the meter's *capacity*
-
-Example: 50 l/min with an accuracy of +/-1% RD means an error of +/-0.5 l/min.
-
-{table}
-
-"The accuracy (really inaccuracy) of mass flow instruments is specified in one of two ways, either accuracy as a percentage of full scale (% FS), or accuracy as a percentage of reading (% RD).
-If an instrument has accuracy specified as % FS then the error will have a fixed value no matter where the flow is in the flow range. Take, for example, an instrument calibrated for a flow of 100 ln/min with stated accuracy 1.0% of FS. At a flow of 100 ln/min (full scale) the error will be 1% of full scale, or +/- 1 ln/min. As the flow moves way from full scale the error will still be 1% FS (+/- 1 ln/min), so at a flow of 50 ln/min that error of +/- 1 ln/min becomes a larger percentage (+/- 2%) of flow. Going further away from full scale flow further increases the error as a percentage of flow; at a flow of 10 ln/min the +/- 1 ln/min error is +/- 10% of the flow.
-
-Accuracy
-If, however, an instrument has accuracy specified as % RD then the error will always be the same percentage of the actual flow. Using the 100 ln/min instrument again as the example, but this time with a stated accuracy of 1% RD, at 10 ln/min of flow the error is only +/- 1% of the flow, better by 10 times."
--->

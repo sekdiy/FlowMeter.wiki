@@ -8,11 +8,11 @@ Below are some sensors that I came across while working on the library. There ar
 
 Source: [Seed Studio](http://www.seeedstudio.com/wiki/G3/4_Water_Flow_sensor).
 
-![FS300A](/doc/P21408651.jpg)
+![FS300A](images/P21408651.jpg)
 
 Note that while the range figure suggests a turndown ratio of 60:1, the limits to the precision figure indicate an actual turndown ratio of 10:1.
 
-![Flow Rate vs. Frequency](doc/G34_Flow_rate_to_frequency.jpg)
+![Flow Rate vs. Frequency](images/G34_Flow_rate_to_frequency.jpg)
 
 The flow rate vs. frequency diagram shows two slightly different specimen of the same sensor type. While the difference may seem small, your sensor may vary.
 
@@ -29,7 +29,7 @@ Source: [Ultisolar](http://ultisensor.com/post/G1-Hall-Effect-Flow-Sensor-USN-HS
 This sensor is similar to the FS300A.
 Suitable for irrigation and wherever precision isn't crucial.
 
-![Flow Rate vs. Frequency](doc/G1_pro3.jpg)
+![Flow Rate vs. Frequency](images/G1_pro3.jpg)
 
 The values in this diagram indicate a different K-Factor for this sensor model (i.e. different frequency per flow rate values). This is a direct result of the larger impeller compared to the FS300A.
 
@@ -40,11 +40,11 @@ It can also be adverse to assume linearity over the whole turndown ratio, let al
 * Flow rate range: 0.05–1.2 l/min (depending on model)
 * Precision: 2%
 * Repeatability: 0.25%
-* K-Factor: 20–40 (see [datasheet](/doc/932-950xBxxx_GB_20V.pdf))
+* K-Factor: 20–40 (see [datasheet](documents/932-950xBxxx_GB_20V.pdf))
 
 Source: [Digimesa](http://www.digmesa.com/product-details/flow-sensor-fhksc/)
 
-![FHKSC](doc/FHKSC.jpg)
+![FHKSC](images/FHKSC.jpg)
 
 A rather well documented flow sensor for the vending machine industry. Suitable in applications with lower pressures and flow rates.
 
