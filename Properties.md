@@ -54,15 +54,15 @@ Please see the [Simulation](https://github.com/sekdiy/FlowMeter/blob/master/exam
 
 # Capacity
 
-One quantity of a flow sensor is it's **capacity**, i.e. the maximum flow that it is able to handle without stalling or failing.
+A flow sensor has a **capacity**, i.e. a maximum flow rate that it is able to handle without failing or producing erroneous output.
 
-Sometimes the usable capacity of a sensor is smaller than its mechanical capabilities would suggest. See the [turndown ratio](#turndown-ratio) section for details.
+Sometimes the usable range of a sensor is smaller than its capacity would suggest. See the [turndown ratio](#turndown-ratio) section for details.
 
 The **FlowMeter** stores the sensor capacity in the `capacity` field of its `FlowSensorProperties` structure.
 
 # K-Factor
 
-This is the most important quantity of the flow sensor you use.
+This is definitely the most important quantity of the flow sensor you use.
 
 In theory a flow sensor (as considered in this library) converts a frequency into a flow rate.
 
@@ -73,7 +73,12 @@ KF = f / Q
  Q = f / KF
 ```
 
-Some manufacturers state the K-Factor as the number of pulses per volume (e.g. *pulses/liter*), not as a frequency (e.g. *Hz per liter/min*). A conversion between these two quantities is possible by dividing the pulses per volume by *60* (e.g. *s/min*): `1 (pulse/l) / 60 (s/min) = 1 (pulse/s) / (l/min)`. If you deal with more than one [unit of measure](#unit-of-measure), don't forget to take care of proper conversion.
+Some manufacturers don't state the K-Factor as a frequency per flow rate (e.g. *Hz per liter/min*), but as a number of pulses per volume (e.g. *pulses/liter*).
+A conversion between these two quantities is possible by dividing the pulses per volume by a value of *60* (*s/min*):
+
+`(pulse/l) / 60 (s/min) = (pulse/s) / (l/min)`
+
+If you deal with more than one [unit of measure](#unit-of-measure), don't forget to take care of proper conversion.
 
 The **FlowMeter** stores the K-Factor in the `kFactor` field of its `FlowSensorProperties` structure.
 
@@ -81,7 +86,7 @@ The **FlowMeter** stores the K-Factor in the `kFactor` field of its `FlowSensorP
 
 Practical flow sensors are non-ideal in that their output signal contains nonlinearities.
 
-This error can be compensated by measuring volumes at different flow rates/frequencies/volumes and deriving a set of near-unity factors.
+This error can be compensated (see: [calibration](Calibration)) by taking measurements at different flow rates, frequencies and/or volumes, and then deriving a set of (near [unity](https://en.wikipedia.org/w/index.php?title=Unity_(mathematics)&redirect=no)) factors.
 
 ```math
 MF = Q_actual / Q_nominal
@@ -96,13 +101,14 @@ Q_corrected = f / (KF / MF)
             = (f / KF) * MF
 ```
 
-The **FlowMeter** stores the M-Factor in the `mFactor` field of its `FlowSensorProperties` structure. It can take ten data points, namely the deciles *0-10%* to *90-100%* of the sensor's `capacity` value.
+The **FlowMeter** stores the M-Factors in the `mFactor` field of its `FlowSensorProperties` structure.
 
 If you don't provide individual `mFactor` values with your custom `FlowSensorProperties`, simply fill in the unity factor *1*.
 
 # Turndown ratio
 
-The [turndown ratio](https://en.wikipedia.org/wiki/Turndown_ratio#Flow_meters) can be referred to as the "rangeability" of a sensor. It describes the ratio between maximum and minimum flow rates at which the sensor can still deliver a usable signal.
+The [turndown ratio](https://en.wikipedia.org/wiki/Turndown_ratio#Flow_meters) can be referred to as the "rangeability" of a sensor.
+It describes the ratio between maximum and minimum flow rates at which the sensor can still deliver a usable signal.
 
 ```math
 turndown ratio = Q_max / Q_min
@@ -110,4 +116,6 @@ turndown ratio = Q_max / Q_min
 
 The turndown ratio of a typical flow meter can be  [assumed](https://en.wikipedia.org/wiki/Turndown_ratio#Typical_turndown_ratio_of_various_meter_types) as approximately 10:1.
 
-You should consider this when choosing a flow sensor for your purpose. As a general rule, refrain from using a sensor at its absolute maximum or minimum flow rate if you expect reliable results.
+You should consider this when choosing a flow sensor for your purpose.
+As a general rule, refrain from using a sensor at its absolute maximum or minimum flow rate if you expect reliable results.
+You can [calibrate](Calibration) your sensor for your application's range.
