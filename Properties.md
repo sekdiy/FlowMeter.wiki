@@ -1,16 +1,28 @@
 <!-- TOC depth:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
+- [Unit of measure](#unit-of-measure)
 - [Flow sensor properties](#flow-sensor-properties)
-- [Capaciy](#capaciy)
+- [Capacity](#capacity)
 - [K-Factor](#k-factor)
 - [M-Factor](#m-factor)
 - [Turndown ratio](#turndown-ratio)
 
 <!-- /TOC -->
 
+# Unit of measure
+
+The **FlowMeter** library expresses flow in the unit **l/min**.
+Most units of measure can be derived by simple conversion (just try not to measure in [Sverdrups](https://en.wikipedia.org/wiki/Sverdrup)).
+
+As an example, conversion between **l/min** and US **gal/min** can be done with a factor of *3.78541178*, conversion from **min**  to **s** with a factor of *60*.
+
+```math
+3.78541178 l/min ≈ 1 gal/min ≈ 0.0167 gal/s.
+```
+
 # Flow sensor properties
 
-There's a structure **FlowSensorProperties** in the library that you can use to customize the **FlowMeter** for your flow sensor:
+There's a structure **FlowSensorProperties** in the library that you can use to customize for your flow sensor (see the rest of this page for details):
 
 ```c++
 typedef struct {
@@ -20,15 +32,33 @@ typedef struct {
 } FlowSensorProperties;
 ```
 
-A default set of properties is supplied in order to get you started.
+A default set of properties is supplied in order to get you started. You should apply your sensor's datasheet values in order to get meaningful *flow rate* and *volume* figures.
 
-# Capaciy
+Assuming your sensor's *capacity*, *K-Factor* and Arduino *pin* are given as `cap`, `kf` and `pin`.
+Then your custom flow meter could be initialized like this:
+
+```c++
+// define the sensor characteristics here
+const double cap = 50.0f;  // l/min
+const double kf = 5.5f     // Hz per l/min
+const int pin = 2;         // INT0 pin on most Arduinos
+
+// let's provide our own sensor properties (without applying further calibration)
+FlowSensorProperties MySensor = {cap, kf, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1}};
+
+// now initialize the flow meter with the pin and sensor settings
+FlowMeter Meter = FlowMeter(pin, MySensor);
+```
+
+Please see the [Simulation](https://github.com/sekdiy/FlowMeter/blob/master/examples/Simulation/Simulation.ino) or [Calibration](https://github.com/sekdiy/FlowMeter/blob/master/examples/Calibration/Calibration.ino) examples for an actual application of these settings.
+
+# Capacity
 
 One quality of a flow sensor is it's **capacity**, i.e. the maximum flow that it is able to handle without stalling or failing.
 
 Sometimes the usable capacity of a sensor is smaller than its mechanical capabilities would suggest. See the [turndown ratio](#turndown-ratio) section for details.
 
-The **FlowMeter** stores the sensor capacity in the `capacity` field of a `FlowSensorProperties` structure.
+The **FlowMeter** stores the sensor capacity in the `capacity` field of its `FlowSensorProperties` structure.
 
 # K-Factor
 
@@ -43,7 +73,7 @@ KF = f / Q
  Q = f / KF
 ```
 
-The **FlowMeter** stores the K-Factor in the `kFactor` field of a `FlowSensorProperties` structure.
+The **FlowMeter** stores the K-Factor in the `kFactor` field of its `FlowSensorProperties` structure.
 
 # M-Factor
 
@@ -64,7 +94,7 @@ Q_corrected = f / (KF / MF)
             = (f / KF) * MF
 ```
 
-The **FlowMeter** stores the M-Factor in the `mFactor` field of a `FlowSensorProperties` structure. It can take ten data points, namely the deciles *0-10%* to *90-100%* of the sensor's `capacity` value.
+The **FlowMeter** stores the M-Factor in the `mFactor` field of its `FlowSensorProperties` structure. It can take ten data points, namely the deciles *0-10%* to *90-100%* of the sensor's `capacity` value.
 
 If you don't provide individual `mFactor` values with your custom `FlowSensorProperties`, simply fill in the unity factor *1.0*.
 

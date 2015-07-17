@@ -73,6 +73,6 @@ The flow rate varies between 0 and `capacity` with updates after up to five seco
 After running the simulation for a while, the average flow rate settles around `capacity/2` and the average error converges towards 0 (since the `mFactor` array has a mean value of 1).
 You can of course play with the values in `MySensor` to see how this changes the behaviour.
 
-See the description of flow sensor [properties](Properties#flow-meter-properties) for the math and the [calibration how-to] (Properties#how-to-calibrate-your-own-sensor) for the motivation.
+See the description of flow sensor [properties](Properties#flow-sensor-properties) for the math and the [calibration how-to](Calibration) for the motivation.
 
 The complete source code of the [**Simulation**](https://github.com/sekdiy/FlowMeter/blob/master/examples/Simulator/Simulator.ino) example is included with this library.
