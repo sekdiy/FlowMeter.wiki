@@ -66,19 +66,23 @@ This is definitely the most important quantity of the flow sensor you use.
 
 In theory a flow sensor (as considered in this library) converts a frequency into a flow rate.
 
-The conversion factor between frequency *f* and flow rate *Q* is called the **K-Factor** *KF*:
+The conversion factor between frequency `f` and flow rate `Q` is called the **K-Factor** `KF`:
 
 ```math
 KF = f / Q
  Q = f / KF
 ```
 
-Some manufacturers don't state the K-Factor as a frequency per flow rate (e.g. *Hz per liter/min*), but as a number of pulses per volume (e.g. *pulses/liter*).
-A conversion between these two quantities is possible by dividing the pulses per volume by a value of *60* (*s/min*):
+Some manufacturers don't state the K-Factor as a frequency per flow rate (e.g. `KF pulses/s per liter/min`), but as a number of pulses per volume (e.g. `KF' pulses/liter`).
+The conversion factor between these two units is `1/60 (min/s)`:
 
-`(pulse/l) / 60 (s/min) = (pulse/s) / (l/min)`
+```math
+KF' (pulses/l) = KF' (pulses/min) / (l/min)
+               = KF'/60 (pulses/s) / (l/min)
+               = KF (pulses/s) / (l/min)
+```
 
-If you deal with more than one [unit of measure](#unit-of-measure), don't forget to take care of proper conversion.
+If you're dealing with a different [unit of measure](#unit-of-measure), don't forget to take care of proper conversion.
 
 The **FlowMeter** stores the K-Factor in the `kFactor` field of its `FlowSensorProperties` structure.
 
@@ -86,7 +90,7 @@ The **FlowMeter** stores the K-Factor in the `kFactor` field of its `FlowSensorP
 
 Practical flow sensors are non-ideal in that their output signal contains nonlinearities.
 
-This error can be compensated (see: [calibration](Calibration)) by taking measurements at different flow rates, frequencies and/or volumes, and then deriving a set of (near [unity](https://en.wikipedia.org/w/index.php?title=Unity_(mathematics)&redirect=no)) factors.
+This error can be compensated (see: [calibration](Calibration)) by taking measurements at different flow rates, frequencies and/or volumes, and then deriving a set of (near [unity](https://en.wikipedia.org/w/index.php?title=Unity_%28mathematics%29&redirect=no)) factors.
 
 ```math
 MF = Q_actual / Q_nominal
