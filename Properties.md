@@ -109,6 +109,18 @@ The **FlowMeter** stores the M-Factors in the `mFactor` field of its `FlowSensor
 
 If you don't provide individual `mFactor` values with your custom `FlowSensorProperties`, simply fill in the unity factor *1*.
 
+# Multiple K-Factors
+
+What if your sensor comes with a set of K-Factors instead of a single number?
+That's simple: don't worry about the single K-Factor, just treat your set of K-Factors like M-Factors.
+
+Let's say the manufacturer of your sensor states different K-Factors for different flow rates:
+
+```math
+```
+
+That's fine, you can directly use these figures with the **FlowMeter** library.
+
 # Turndown ratio
 
 The [turndown ratio](https://en.wikipedia.org/wiki/Turndown_ratio#Flow_meters) can be referred to as the "rangeability" of a sensor.
