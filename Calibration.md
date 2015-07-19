@@ -1,24 +1,32 @@
 <!-- TOC depth:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [How to calibrate your own sensor](#how-to-calibrate-your-own-sensor)
+- [1. How to calibrate your own sensor](#1-how-to-calibrate-your-own-sensor)
 	- [Step-by-step procedure](#step-by-step-procedure)
 	- [Collecting the results](#collecting-the-results)
 	- [Value table](#value-table)
 	- [Flow sensor properties](#flow-sensor-properties)
 	- [Practical tips](#practical-tips)
 	- [Limitations](#limitations)
-- [Calibration Example: Garden irrigation](#calibration-example-garden-irrigation)
-- [Calibration Example: Digimesa FHKSC](#calibration-example-digimesa-fhksc)
+- [2. Calibration Example: Irrigation with FS400A](#2-calibration-example-irrigation-with-fs400a)
+	- [Capacity and flow rate](#capacity-and-flow-rate)
+	- [Datasheet values](#datasheet-values)
+	- [K-Factor](#k-factor)
+	- [M-Factors](#m-factors)
+	- [Value table](#value-table)
+	- [Final sensor properties](#final-sensor-properties)
+- [3. Calibration Example: Digimesa FHKSC](#3-calibration-example-digimesa-fhksc)
 	- [Understanding the datasheet](#understanding-the-datasheet)
 	- [Capacity and K-Factor](#capacity-and-k-factor)
 	- [Flow range and turndown ratio](#flow-range-and-turndown-ratio)
 	- [Mapping to scale](#mapping-to-scale)
 	- [M-Factors](#m-factors)
+	- [Value table](#value-table)
 	- [Putting it all together](#putting-it-all-together)
+	- [Notes](#notes)
 
 <!-- /TOC -->
 
-# How to calibrate your own sensor
+# 1. How to calibrate your own sensor
 
 It's easy to calibrate yourself. Preferrably you'd do this after installing the sensor into your project. The flow meter then benefits from increased precision within the flow range of your application.
 
@@ -75,42 +83,81 @@ In case your *M-Factors* all strongly deviate from [unity](https://en.wikipedia.
 
 Please note that this is a *simplified* calibration procedure. It doesn't compensate for changes in [viscosity](https://en.wikipedia.org/wiki/Viscosity) or [temperature](https://en.wikipedia.org/wiki/Standard_conditions_for_temperature_and_pressure), nor does it consider dirt or wear within the sensor.
 
-# Calibration Example: Garden irrigation
+# 2. Calibration Example: Irrigation with FS400A
+
+For a garden irrigation project that uses rain water and a [submersible pump](https://en.wikipedia.org/wiki/Submersible_pump) (Husqvarna/Gardena [1742](http://www.gardena.com/ca/en/water-management/irrigation-pump/comfort-rain-water-tank-4000-2-automatic/)), I needed a way to determine the amount of water that was distributed through a number of [solenoid valves](https://en.wikipedia.org/wiki/Solenoid_valve) (Baccara [Geva 75](http://www.baccara-geva.com/BaccaraIsrael/userdata/SendFile.asp?DBID=1&LNGID=1&GID=807) 1").
+
+I evaluated the [FS400A](Sensors#fs400a) and found it acceptable for this particular application. This section contains the journal of what I did and why.
+
+## Capacity and flow rate
+
+It turned out that the setup dictated some boundary conditions. The pump goes into intermittent shutdown somewhere below a flow rate around *10 l/min* due to lack of pressure drop (it turns on automatically when it detects a certain drop in output pressure). The valves allow a maximum flow rate of around *30 l/min* at *2 bar* pump pressure (they are adjustable, but present a bottleneck to the flow even when fully opened).
+
+Luckily, this was fine in this application, as the irrigation controller would simply open one valve at a time, resulting in a flow rate in the range *15–30 l/min*.
+
+Consequently, the sensor [capacity](Properties#capacity) turned out to be `30 l/min` with a [turndown ratio](Properties#turndown-ratio) of `3`.
+
+## Datasheet values
+
+The FS400A sensor basically doesn't come with a datasheet at all. Moreover, I found it surprising that – besides the [basic sales information](Sensors#fs400a) – there doesn't seem to be any additional information available at all. This product clearly targets the low-cost market.
+
+Most retailers at least state a [K-Factor](Properties#k-factor) for this sensor, although not all of them. Let's not speak of calibration factors or individual diagrams. What I found surpsising, though, was that those retailers who did state a K-Factor didn't even agree on the same value. The span went from 4.5 to 56, a complete order of magnitude off!
+
+## K-Factor
+
+It quickly became clear that I had to determine all of the missing properties myself. The K-Factor can be determined in an iterative process. I started at `4.5`, the value I found stated most commonly online.
+
+I then took a *40 l* bucket with a scale (marked every *10 l*) and filled it up to the *30 l* mark while measuring. The [program](examples/Calibration/Calibration.ino) showed a discrepancy, the measured value was *28 l*. Not too bad for a cheap sensor, but we can do better.
+
+So I determined the correction factor as `28/30 ≈ 0.9333` (an error of *6.66%*) and adjusted the K-Factor for my next iteration to `0.9333 * 4.5 ≈ 4.2`.
+
+What I found immediately was that the sensor characteristic was highly nonlinear at very low (bypassing the pump automatic) and very high (bypassing the valve) flow rates.
+
+After repeating this step a couple of times I was able to tie down the K-Factor at a value of `4.25 Hz / (l/min)` within my desired range.
+
+## M-Factors
+
+Now that I had stable results, I tried reproducing them at various flow rates. It turned out that my sensor didn't deviate much between *10* and *30 l/min*.
+
+I then used the calibration process [described above](#how-to-calibrate-your-own-sensor), but limited myself to only three calibration points. 
+
+## Value table
 
 | Q        | flow rate (l/min)               | 10   | 20     | 30 |
 |----------|---------------------------------|-----|-------|---|---|----|----|----|----|----|----|
 | Va or Ma | actual volume (l) or mass (kg)  | 30 | 30  | 30 |
 | Vn or Mn | nominal volume (l) or mass (kg) | 29.5 | 30.7 | 29.5 |
-| MF       | proportion (Va/Vn or Ma/Mn)     | 1.0169491525 | 0.9976720984 | 1,0169491525 |
+| MF       | proportion (Va/Vn or Ma/Mn)     | 1.0169491525 | 0.9976720984 | 1.0169491525 |
+
+## Final sensor properties
 
 ```c++
 // enter your own sensor properties here, including calibration points
-FlowSensorProperties MySensor = {100.0f, 4.25f, {1,0169491525, 1,0169491525, 0,9976720984, 1,0169491525, 1, 1, 1, 1, 1, 1}};
+FlowSensorProperties MySensor = {100.0f, 4.25f, {1,0169491525, 1.0169491525, 0.9976720984, 1.0169491525, 1, 1, 1, 1, 1, 1}};
 ```
 
-# Calibration Example: Digimesa FHKSC
+# 3. Calibration Example: Digimesa FHKSC
 
 This example demonstrates how to use manufacturer provided information in order to generate a set of calibration data.
 
 ## Understanding the datasheet
 
-Luckily, Digimesa displays a set of detailed diagrams for their flow meters in the [datasheet](documents/932-950xBxxx_GB_20V.pdf):
+Luckily, Digimesa displays a set of detailed diagrams for their flow meters in the [datasheet](documents/932-950xBxxx_GB_20V.pdf). In this example we're calibrating a sensor that has a 1 mm nozzle:
 
 ![Measurement Curve FHKSC](images/Measurement-Curve-FHKSC-1.00-mm.png)
 
 ## Capacity and K-Factor
 
-In this example we calibrate a sensor with an 1 mm nozzle. For this type the datasheet lists `2382 pulses/liter`. We convert this to `39.7 Hz / (l/min)` as explained in the section about the [K-Factor](Properties#k-factor). The maximum flow rate, thus the sensor's `capacity`, is given as `0.4023 l/min`.
+For this sensor type, the datasheet lists `2382 pulses/liter`. We convert this to `39.7 Hz / (l/min)` as explained in the [K-Factor](Properties#k-factor) section. The maximum flow rate, and thus the sensor's `capacity`, is given as `0.4023 l/min`.
 
 ## Flow range and turndown ratio
 
 The linear range practically starts around `0.1 l/min`, although Digimesa claims a value of `0.0333 l/min`.
-
-For the sake of this example, let's pick the range from `0.125 l/min` to `0.375 l/min`, as it provides the lowest error band, which results in a [turndown ratio](Properties#turndown-ratio) of `0.375/0.125 = 3`.
+For the sake of this example, let's pick the range from `0.125 l/min` to `0.375 l/min`, as it provides the narrowest error band. This results in a [turndown ratio](Properties#turndown-ratio) of `0.375/0.125 = 3`.
 
 ## Mapping to scale
 
-We now pick ten evenly spaced intervals between our lower limit `0.125 l/min` and our upper limit `0.375 l/min`, which corresponds to an interval size of `0.025 l/min`. For each of these intervals, we estimate the mean error over the interval width from the above diagram as a percentage.
+We now partition our selected range into ten evenly spaced intervals, which corresponds to an interval size of `0.025 l/min`. For each of these intervals, we estimate the mean error over the interval width from the above diagram as a percentage.
 
 ## M-Factors
 
@@ -120,19 +167,20 @@ As a final conversion step, we can take these percentages and express them as fa
 MF = (percentage / 100) + 1
 ```
 
-
+## Value table
 
 | interval       | 1          | 2          | 3         | 4         | 5          | 6          | 7         | 8         | 9          | 10         |
 |----------------|:----------:|:----------:|:---------:|:---------:|:----------:|:----------:|:---------:|:---------:|:----------:|:----------:|
 | range (l/min)  | 0.125–0.15 | 0.15-0.175 | 0.175–0.2 | 0.2–0.225 | 0.225–0.25 | 0.25–0.275 | 0.275–0.3 | 0.3–0.325 | 0.325–0.35 | 0.35–0.375 |
-| mean  (%)      | 0          | -0.5 | -0.75 | -0.8 | -0.75 | -0.6 | -0.5 | -0.25 | 0.125 | 0.6 |
-| M-Factor        | 1.0 | 0.995 | 0.9925 | 0.992 | 0.9925 | 0.994 | 0.995 | 0.9975 | 1.00125 | 1.006 |
+| mean error (%)      | 0          | -0.5 | -0.75 | -0.8 | -0.75 | -0.6 | -0.5 | -0.25 | 0.125 | 0.6 |
+| MF        | 1.0 | 0.995 | 0.9925 | 0.992 | 0.9925 | 0.994 | 0.995 | 0.9975 | 1.00125 | 1.006 |
 
 ## Putting it all together
 
-With a capacity of `0.4 l/min`, a *K-Factor* of `39.7 Hz / (l/min)` and *M-Factor* values as calculated in the table above, we can now provide a **FlowSensorProperties** structure as follows:
+With a *capacity* of `0.4 l/min`, a *K-Factor* of `39.7 Hz / (l/min)` and *M-Factor* values as calculated in the table above, we can now provide a **FlowSensorProperties** structure as follows:
 
 ```c++
 // let's provide our own sensor properties (without applying further calibration)
-FlowSensorProperties MySensor = {0.4, 39.7, {1.0, 0.995, 0.9925, 0.992, 0.9925, 0.994, 0.995, 0.9975, 1.00125, 1.006}};
+FlowSensorProperties FHKCS_1mm_0deg = {0.4, 39.7, {1.0, 0.995, 0.9925, 0.992, 0.9925, 0.994, 0.995, 0.9975, 1.00125, 1.006}};
 ```
+## Notes
