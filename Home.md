@@ -70,7 +70,7 @@ Please make sure you consult the documentation of flow sensor [properties](Prope
 
 ## Should you calibrate your own sensor?
 
-The **FlowMeter** library can be used with many different flow sensors right away. Some sensors are listed in the [examples](Sensors) chapter.
+The **FlowMeter** library can be used with many different flow sensors right away. Some are listed in the [sensors](Sensors) chapter.
 
 For many projects you don't need to worry about calibration. But it still makes sense to be aware of the limitations that come with an uncalibrated sensor in a metering application.
 
@@ -82,4 +82,4 @@ There's a complete how-to in the [calibration](Calibration) section.
 
 ## Documentation
 
-In addition to this documentation, the library [source code files](src/) and the [examples](examples/) are fully documented.
+In addition to this documentation, the library [source code files](https://github.com/sekdiy/FlowMeter/tree/master/src) and the [examples](https://github.com/sekdiy/FlowMeter/tree/master/examples/) are fully documented.
