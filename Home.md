@@ -47,13 +47,13 @@ In the above example, a flow sensor is assumed to be connected to the `INT0` pin
 
 So after every measurement `period`, the current *flow rate* and the total *volume* are printed out.
 
-Please read on in the [examples](https://github.com/sekdiy/FlowMeter/wiki/Examples) chapter.
+Please read on in the [examples](Examples) chapter.
 
 ## Installing the library
 
 Just check out the [**FlowMeter**](https://github.com/sekdiy/FlowMeter) Repository on GitHub (or download the ZIP archive) and copy it to your `libraries/` folder (usually within your Arduino sketchbook).
 
-See the [installation](https://github.com/sekdiy/FlowMeter/wiki/Installation) chapter for more.
+See the [installation](Installation) chapter for more.
 
 ## Unit of measure
 
@@ -66,20 +66,20 @@ As an example, conversion between **l/min** and US **gal/min** can be done with 
 3.78541178 l/min ≈ 1 gal/min ≈ 0.0167 gal/s.
 ```
 
-Please make sure you consult the documentation of flow sensor [properties](https://github.com/sekdiy/FlowMeter/wiki/Properties) in order to further understand how the library works.
+Please make sure you consult the documentation of flow sensor [properties](Properties) in order to further understand how the library works.
 
 ## Should you calibrate your own sensor?
 
-The **FlowMeter** library can be used with many different flow sensors right away. Some sensors are listed in the [examples](https://github.com/sekdiy/FlowMeter/wiki/Sensors) chapter.
+The **FlowMeter** library can be used with many different flow sensors right away. Some sensors are listed in the [examples](Sensors) chapter.
 
 For many projects you don't need to worry about calibration. But it still makes sense to be aware of the limitations that come with an uncalibrated sensor in a metering application.
 
 It's easy to calibrate yourself. Preferrably you'd do this after installing the sensor into your project. The flow meter then benefits from increased precision within the viscosity and flow range of your application.
 
-There's a complete how-to in the [calibration](https://github.com/sekdiy/FlowMeter/wiki/Calibration) section.
+There's a complete how-to in the [calibration](Calibration) section.
 
-![Calibration Example: Irrigation with FS400A](images/FS400A-calibration.jpg)
+![Calibration Example: Irrigation with FS400A](https://github.com/sekdiy/FlowMeter/wiki/images/FS400A-calibration.jpg)
 
 ## Documentation
 
-In addition to this documentation, the library source code files (in the folder [`src/`](src/)) and the examples (in the folder [`examples/`](examples/)) are fully documented.
+In addition to this documentation, the library [source code files](src/) and the [examples](examples/) are fully documented.
