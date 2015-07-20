@@ -20,14 +20,14 @@ The flow rate vs. frequency diagram shows two slightly different specimen of the
 
 * Flow rate range: 1–60 l/min
 * Precision: none stated
-* K-Factor: 4.8 (sometimes falsely stated as 56)
+* K-Factor: 4.5 (sometimes falsely stated as 56)
 
 Source: [Ultisolar](http://ultisensor.com/post/G1-Hall-Effect-Flow-Sensor-USN-HS10TA-1-60Lmin.html)
 
 ![FS400A](images/USN-HS10TA.jpg)
 
 This sensor is similar to the FS300A.
-Suitable for irrigation and wherever precision isn't crucial.
+Suitable wherever precision isn't crucial.
 
 ![Flow Rate vs. Frequency](images/G1_pro3.jpg)
 

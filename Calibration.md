@@ -14,6 +14,7 @@
 	- [M-Factors](#m-factors)
 	- [Value table](#value-table)
 	- [Final sensor properties](#final-sensor-properties)
+	- [Conclusion](#conclusion)
 - [3. Calibration Example: Digimesa FHKSC](#3-calibration-example-digimesa-fhksc)
 	- [Understanding the datasheet](#understanding-the-datasheet)
 	- [Capacity and K-Factor](#capacity-and-k-factor)
@@ -22,7 +23,6 @@
 	- [M-Factors](#m-factors)
 	- [Value table](#value-table)
 	- [Putting it all together](#putting-it-all-together)
-	- [Notes](#notes)
 
 <!-- /TOC -->
 
@@ -58,11 +58,11 @@ Use a value table in which you record all the data and derive the calibration fa
 
 A possible template (for use with water) could look like this, your values will vary:
 
-| Q        | flow rate (l/min)               | 2   | 4     | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+| flow rate Q (l/min)               | 2   | 4     | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
 |----------|---------------------------------|-----|-------|---|---|----|----|----|----|----|----|
-| Va or Ma | actual volume (l) or mass (kg)  | 0.3 | 0.45  |...|   |    |    |    |    |    |    |
-| Vn or Mn | nominal volume (l) or mass (kg) | 0.2 | 0.4   |   |   |    |    |    |    |    |    |
-| MF       | proportion (Va/Vn or Ma/Mn)     | 1.5 | 1.125 |   |   |    |    |    |    |    |... |
+| actual volume Va (l) or mass Ma (kg)  | 0.3 | 0.45  |...|   |    |    |    |    |    |    |
+| nominal volume Vn (l) or mass Mn (kg) | 0.2 | 0.4   |   |   |    |    |    |    |    |    |
+| proportion MF (Va/Vn or Ma/Mn)     | 1.5 | 1.125 |   |   |    |    |    |    |    |... |
 
 ## Flow sensor properties
 
@@ -91,7 +91,7 @@ I evaluated the [FS400A](Sensors#fs400a) and found it acceptable for this partic
 
 ## Capacity and flow rate
 
-It turned out that the setup dictated some boundary conditions. The pump goes into intermittent shutdown somewhere below a flow rate around *10 l/min* due to lack of pressure drop (it turns on automatically when it detects a certain drop in output pressure). The valves allow a maximum flow rate of around *30 l/min* at *2 bar* pump pressure (they are adjustable, but present a bottleneck to the flow even when fully opened).
+It turned out that my setup dictated some boundary conditions. The pump goes into intermittent shutdown somewhere below a flow rate around *10 l/min* due to lack of pressure drop (it turns on automatically when it detects a certain drop in output pressure). The valves allow a maximum flow rate of around *30 l/min* at *2 bar* pump pressure (they are adjustable, but present a bottleneck to the flow even when fully opened).
 
 Luckily, this was fine in this application, as the irrigation controller would simply open one valve at a time, resulting in a flow rate in the range *15–30 l/min*.
 
@@ -105,36 +105,67 @@ Most retailers at least state a [K-Factor](Properties#k-factor) for this sensor,
 
 ## K-Factor
 
-It quickly became clear that I had to determine all of the missing properties myself. The K-Factor can be determined in an iterative process. I started at `4.5`, the value I found stated most commonly online.
+It quickly became clear that I had to determine all of the missing properties myself. The K-Factor can be approximated in an iterative process. I started at `4.5`, the value I found stated most commonly online.
 
-I then took a *40 l* bucket with a scale (marked every *10 l*) and filled it up to the *30 l* mark while measuring. The [program](examples/Calibration/Calibration.ino) showed a discrepancy, the measured value was *28 l*. Not too bad for a cheap sensor, but we can do better.
+I then took a *40 l* bucket with a scale (marked every *10 l*) and filled it up to the *30 l* mark while measuring. The [program](https://github.com/sekdiy/FlowMeter/blob/master/examples/Calibration/Calibration.ino) showed a discrepancy, the measured value was *28 l*. Not too bad for a cheap sensor, but we can do better.
 
-So I determined the correction factor as `28/30 ≈ 0.9333` (an error of *6.66%*) and adjusted the K-Factor for my next iteration to `0.9333 * 4.5 ≈ 4.2`.
+So I calculated the correction factor from this first iteration as `28/30 ≈ 0.9333` (an error of *6.66%*) and adjusted the K-Factor for my next iteration to `0.9333 * 4.5 ≈ 4.2`.
 
 What I found immediately was that the sensor characteristic was highly nonlinear at very low (bypassing the pump automatic) and very high (bypassing the valve) flow rates.
 
-After repeating this step a couple of times I was able to tie down the K-Factor at a value of `4.25 Hz / (l/min)` within my desired range.
+After a couple of iterations I was able to tie down the K-Factor to a value of `4.25 Hz / (l/min)`.
 
 ## M-Factors
 
-Now that I had stable results, I tried reproducing them at various flow rates. It turned out that my sensor didn't deviate much between *10* and *30 l/min*.
+Now that I had stable results, I tried reproducing them at various flow rates within my desired range.
 
-I then used the calibration process [described above](#how-to-calibrate-your-own-sensor), but limited myself to only three calibration points. 
+It turned out that my sensor didn't deviate much between *10* and *30 l/min*, so I decided that I could get by with less than ten measurement points (and interpolate the rest).
+
+The [residual](https://en.wikipedia.org/wiki/Errors_and_residuals) error (*0.2 %*) at the center value was very small (considering my application), so I limited myself to only three [calibration](#1-how-to-calibrate-your-own-sensor) points: one for the lower bound, one for the center of the range and one for the upper bound.
+
+The values at the boundaries even turned out to be the same, with the error (*1.7 %*) still being acceptable (considering my application).
 
 ## Value table
 
-| Q        | flow rate (l/min)               | 10   | 20     | 30 |
+The following table contains the results of my measurements and the calculated M-Factor values for calibration:
+
+| flow rate *Q* (l/min)               | 10   | 20     | 30 |
 |----------|---------------------------------|-----|-------|---|---|----|----|----|----|----|----|
-| Va or Ma | actual volume (l) or mass (kg)  | 30 | 30  | 30 |
-| Vn or Mn | nominal volume (l) or mass (kg) | 29.5 | 30.7 | 29.5 |
-| MF       | proportion (Va/Vn or Ma/Mn)     | 1.0169491525 | 0.9976720984 | 1.0169491525 |
+| actual volume *Va* (l)  | 30 | 30  | 30 |
+| nominal volume *Vn* (l) | 29.5 | 30.7 | 29.5 |
+| *MF* (*Va/Vn*)     | 1.0169491525 | 0.9976720984 | 1.0169491525 |
+
+Since the **FlowMeter** library requires ten data points instead of the given three, the missing seven data points have to be interpolated.
+
+It could be argued that, in an irrigation scenario, one could live with an error of 2%. In this case, the M-Factor values could even be ignored – provided that an individual K-Factor has been determined.
 
 ## Final sensor properties
 
+I came up with two sets of sensor properties: a simple one without correcting the sub-2% residual and a complete one that contains the interpolated M-Factor values:
+
 ```c++
-// enter your own sensor properties here, including calibration points
-FlowSensorProperties MySensor = {100.0f, 4.25f, {1,0169491525, 1.0169491525, 0.9976720984, 1.0169491525, 1, 1, 1, 1, 1, 1}};
+// simple sensor properties, 2% error, no calibration points
+FlowSensorProperties FS400A_simple = {30.0f, 4.25f, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1}};
+
+// complete sensor properties, including calibration points
+FlowSensorProperties FS400A_complete = {30.0f, 4.25f, {1.01695, 1.01695, 1.01695, 1.01695, 1, 0.99767, 0.99767, 0.99767, 1, 1.01695}};
 ```
+
+## Conclusion
+
+I found it surprising that the measured K-Factor differed from the advertised value by around 12%. There could be various ways to explain this, the not too unlikely production outlier only being one of them.
+
+It could have been my measurement arrangement, there could have been air trapped in the sensor, the electrical signal could have been prone to [EMI](https://en.wikipedia.org/wiki/Electromagnetic_interference), there might be a timing issue in the software, etc.
+
+Possible improvements include:
+- mount the sensor vertically or with flow going upwards, easing air bleed (I had to patiently bleed prior to measuring);
+- try alternate sampling algorithm (i.e. timer one instead of millis function), reducing software influences on detected signal frequency;
+- compare *flying start and finish* to *standing start and stop* (see e.g. [TÜV NEL: The Calibration of Flow Meters](http://www.tuvnel.com/_x90lbm/The_Calibration_of_Flow_Meters.pdf), a comprehensive source on flow meter calibration), reducing influences from pump and valve transients;
+- use more precise volume reference and compare with gravimetric result.
+
+*This goes to show how important it is to (re-) calibrate yourself.*
+
+What I didn't find surprising, though, was how nonlinear the sensor behaved at low and very low flow rates. The inexpensive construction (generic [POM](https://en.wikipedia.org/wiki/Polyoxymethylene) rotor dangling on a stainless steel needle, single magnet, etc.) and the comparably low K-Factor all don't help.
 
 # 3. Calibration Example: Digimesa FHKSC
 
@@ -183,4 +214,3 @@ With a *capacity* of `0.4 l/min`, a *K-Factor* of `39.7 Hz / (l/min)` and *M-Fac
 // let's provide our own sensor properties (without applying further calibration)
 FlowSensorProperties FHKCS_1mm_0deg = {0.4, 39.7, {1.0, 0.995, 0.9925, 0.992, 0.9925, 0.994, 0.995, 0.9975, 1.00125, 1.006}};
 ```
-## Notes
