@@ -97,13 +97,13 @@ It turned out that my setup dictated some boundary conditions. The pump goes int
 
 Luckily, this was fine in this application, as the irrigation controller would simply open one valve at a time, resulting in a flow rate in the range *15–30 l/min*.
 
-Consequently, the sensor [capacity](Properties#capacity) turned out to be `30 l/min` with a [turndown ratio](Properties#turndown-ratio) of `3`.
+Consequently, the sensor [capacity](Properties#capacity) turned out to be `30 l/min` with a system [turndown ratio](Properties#turndown-ratio) of `3`.
 
 ## Datasheet values
 
 The FS400A sensor basically doesn't come with a datasheet at all. Moreover, I found it surprising that – besides the [basic sales information](Sensors#fs400a) – there doesn't seem to be any additional information available at all. This product clearly targets the low-cost market.
 
-Most retailers at least state a [K-Factor](Properties#k-factor) for this sensor, although not all of them. Let's not speak of calibration factors or individual diagrams. What I found surpsising, though, was that those retailers who did state a K-Factor didn't even agree on the same value. The span went from 4.5 to 56, a complete order of magnitude off!
+Retailers should at least state a proper  [K-Factor](Properties#k-factor) for this sensor, although not all of them do. Let's not speak of calibration factors or individual diagrams. What surpsised me the most, though, was that those retailers who did state a K-Factor didn't even agree on the same value. The span went from 4.5 to 56, a complete order of magnitude off!
 
 ## K-Factor
 
@@ -115,7 +115,7 @@ So I calculated the correction factor from this first iteration as `28/30 ≈ 0.
 
 What I found immediately was that the sensor characteristic was highly nonlinear at very low (bypassing the pump automatic) and very high (bypassing the valve) flow rates.
 
-After a couple of iterations I was able to tie down the K-Factor to a value of `4.25 Hz / (l/min)`.
+After a couple of iterations I was able to tie down the K-Factor to a value of `4.25 Hz / (l/min)`, the equivalent of `255 pulses/liter`.
 
 ## M-Factors
 
@@ -139,11 +139,12 @@ The following table contains the results of my measurements and the calculated M
 
 Since the **FlowMeter** library requires ten data points instead of the given three, the missing seven points have to be interpolated.
 
-It could be argued that, in an irrigation scenario, one could live with an error of 2%. In this case, the M-Factor values could even be ignored – provided that an individual K-Factor has been determined.
+It could be argued that, in an irrigation scenario, one could live with an error of 2%.
+In this case, the M-Factor values could even be ignored – provided that an individual K-Factor has been determined.
 
 ## Final sensor properties
 
-I came up with two sets of sensor properties: a simple one without correcting the sub-2% residual and a complete one that contains the interpolated M-Factor values:
+I came up with two sets of sensor properties: a simple one without correcting the sub-2% residual and a complete one that contains interpolated M-Factor values:
 
 ```c++
 // simple sensor properties, 2% error, no calibration points
@@ -155,7 +156,9 @@ FlowSensorProperties FS400A_complete = {30.0f, 4.25f, {1.01695, 1.01695, 1.01695
 
 ## Conclusion
 
-I found it surprising that the measured K-Factor differed from the advertised value by around 12%. There could be various ways to explain this, the not too unlikely production outlier only being one of them.
+I found it surprising how much the measured K-Factor differed from the advertised value (by around 12%).
+There could be various ways to explain this,
+the not too unlikely production outlier or just plain wrong advertisement only being some of them.
 
 It could have been my measurement arrangement, there could have been air trapped in the sensor, the electrical signal could have been prone to [EMI](https://en.wikipedia.org/wiki/Electromagnetic_interference), there might be a timing issue in the software, etc.
 
@@ -164,11 +167,12 @@ Possible improvements include:
 - use proven measurement container, minimizing systematic offset;
 - try alternate sampling algorithm (i.e. timer one instead of millis function), reducing software influences on detected signal frequency;
 - compare *flying start and finish* to *standing start and stop* (see e.g. [TÜV NEL: The Calibration of Flow Meters](http://www.tuvnel.com/_x90lbm/The_Calibration_of_Flow_Meters.pdf), a comprehensive source on flow meter calibration), reducing influences from pump and valve transients;
-- use more precise volume reference and compare with gravimetric result.
+- compare volumetric with gravimetric result.
 
 *This goes to show how important it is to (re-) calibrate yourself.*
 
-What I didn't find surprising, though, was how nonlinear the sensor behaved at low and very low flow rates. The inexpensive construction (generic [POM](https://en.wikipedia.org/wiki/Polyoxymethylene) rotor dangling on a stainless steel needle, single magnet, etc.) and the comparably low K-Factor all don't help.
+What I didn't find surprising, though, was how nonlinear the sensor behaved at low and very low flow rates.
+The inexpensive construction (generic [POM](https://en.wikipedia.org/wiki/Polyoxymethylene) rotor rattling on a stainless steel needle, turbulences within the sensor housing, etc.) and the comparably low K-Factor all don't help.
 
 # 3. Calibration Example: Digimesa FHKSC
 
@@ -182,7 +186,9 @@ Luckily, Digimesa displays a set of detailed diagrams for their flow meters in t
 
 ## Capacity and K-Factor
 
-For this sensor type, the datasheet lists `2382 pulses/liter`. We convert this to `39.7 Hz / (l/min)` as explained in the [K-Factor](Properties#k-factor) section. The maximum flow rate, and thus the sensor's `capacity`, is given as `0.4023 l/min`.
+For this sensor type, the datasheet lists `2382 pulses/liter`.
+We convert this to `39.7 Hz / (l/min)` as explained in the [K-Factor](Properties#k-factor) section.
+The maximum flow rate, and thus the sensor's `capacity`, is given as `0.4023 l/min`.
 
 ## Flow range and turndown ratio
 
