@@ -89,6 +89,8 @@ For a garden irrigation project that uses rain water and a [submersible pump](ht
 
 I evaluated the [FS400A](Sensors#fs400a) and found it acceptable for this particular application. This section contains the journal of what I did and why.
 
+![Calibration Example: Irrigation with FS400A](images/FS400A-calibration.jpg)
+
 ## Capacity and flow rate
 
 It turned out that my setup dictated some boundary conditions. The pump goes into intermittent shutdown somewhere below a flow rate around *10 l/min* due to lack of pressure drop (it turns on automatically when it detects a certain drop in output pressure). The valves allow a maximum flow rate of around *30 l/min* at *2 bar* pump pressure (they are adjustable, but present a bottleneck to the flow even when fully opened).
@@ -135,7 +137,7 @@ The following table contains the results of my measurements and the calculated M
 | nominal volume *Vn* (l) | 29.5 | 30.7 | 29.5 |
 | *MF* (*Va/Vn*)     | 1.0169491525 | 0.9976720984 | 1.0169491525 |
 
-Since the **FlowMeter** library requires ten data points instead of the given three, the missing seven data points have to be interpolated.
+Since the **FlowMeter** library requires ten data points instead of the given three, the missing seven points have to be interpolated.
 
 It could be argued that, in an irrigation scenario, one could live with an error of 2%. In this case, the M-Factor values could even be ignored – provided that an individual K-Factor has been determined.
 
@@ -159,6 +161,7 @@ It could have been my measurement arrangement, there could have been air trapped
 
 Possible improvements include:
 - mount the sensor vertically or with flow going upwards, easing air bleed (I had to patiently bleed prior to measuring);
+- use proven measurement container, minimizing systematic offset;
 - try alternate sampling algorithm (i.e. timer one instead of millis function), reducing software influences on detected signal frequency;
 - compare *flying start and finish* to *standing start and stop* (see e.g. [TÜV NEL: The Calibration of Flow Meters](http://www.tuvnel.com/_x90lbm/The_Calibration_of_Flow_Meters.pdf), a comprehensive source on flow meter calibration), reducing influences from pump and valve transients;
 - use more precise volume reference and compare with gravimetric result.
