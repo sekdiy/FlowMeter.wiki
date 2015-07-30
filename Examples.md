@@ -76,3 +76,4 @@ You can of course play with the values in `MySensor` to see how this changes the
 See the description of flow sensor [properties](Properties#flow-sensor-properties) for the math and the [calibration how-to](Calibration) for the motivation.
 
 The complete source code of the [**Simulation**](https://github.com/sekdiy/FlowMeter/blob/master/examples/Simulator/Simulator.ino) example is included with this library.
+[![analytics](http://www.google-analytics.com/collect?v=1&t=pageview&dl=https%3A%2F%2Fgithub.com%2Fsekdiy%2FlowMeter&cid=2238D739-76DE-4205-9768-2F3277FA2561&tid=UA-65656434-1?aip=1?dt=Examples)]()

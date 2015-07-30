@@ -49,3 +49,5 @@ Source: [Digimesa](http://www.digmesa.com/product-details/flow-sensor-fhksc/)
 A rather well documented flow sensor for the vending machine industry. Suitable in applications with lower pressures and flow rates.
 
 Higher precision than the above examples, calibration factors can be derived from the datasheet.
+
+[![analytics](http://www.google-analytics.com/collect?v=1&t=pageview&dl=https%3A%2F%2Fgithub.com%2Fsekdiy%2FlowMeter&cid=2238D739-76DE-4205-9768-2F3277FA2561&tid=UA-65656434-1?aip=1?dt=Sensors)]()
