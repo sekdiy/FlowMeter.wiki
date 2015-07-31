@@ -224,4 +224,4 @@ With a *capacity* of `0.4 l/min`, a *K-Factor* of `39.7 Hz / (l/min)` and *M-Fac
 FlowSensorProperties FHKCS_1mm_0deg = {0.4, 39.7, {1.0, 0.995, 0.9925, 0.992, 0.9925, 0.994, 0.995, 0.9975, 1.00125, 1.006}};
 ```
 
-[![analytics](http://www.google-analytics.com/collect?v=1&t=pageview&dl=https%3A%2F%2Fgithub.com%2Fsekdiy%2FlowMeter&cid=2238D739-76DE-4205-9768-2F3277FA2561&tid=UA-65656434-1?aip=1?dt=Calibration)]()
+[![analytics](http://www.google-analytics.com/collect?v=1&t=pageview&dl=https%3A%2F%2Fgithub.com%2Fsekdiy%2FFlowMeter%2Fwiki%2FCalibration&cid=2238D739-76DE-4205-9768-2F3277FA2561&tid=UA-65656434-1?aip=1?dt=Calibration)]()
