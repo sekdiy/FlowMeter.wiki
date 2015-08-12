@@ -4,4 +4,4 @@ After (re)launching the Arduino IDE, **FlowMeter** will appear in your Sketchboo
 
 Alternatively, you can use Arduino's `Add .ZIP Library...` menu option.
 
-[![analytics](http://www.google-analytics.com/collect?v=1&t=pageview&dl=https%3A%2F%2Fgithub.com%2Fsekdiy%2FlowMeter%2Fwiki%2FInstallation&cid=2238D739-76DE-4205-9768-2F3277FA2561&tid=UA-65656434-1?aip=1?dt=Installation)]()
+[![analytics](http://www.google-analytics.com/collect?v=1&t=pageview&dl=https%3A%2F%2Fgithub.com%2Fsekdiy%2FlowMeter%2Fwiki%2FInstallation&cid=2238D739-76DE-4205-9768-2F3277FA2561&tid=UA-65656434-1&aip=1&dt=Installation)]()
