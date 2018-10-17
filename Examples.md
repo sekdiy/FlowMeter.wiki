@@ -1,6 +1,7 @@
 <!-- TOC depth:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Simple Example](#simple-example)
+- [Multi Sensor Example](#multi-sensor-example)
 - [Simulation Example](#simulation-example)
 
 <!-- /TOC -->
