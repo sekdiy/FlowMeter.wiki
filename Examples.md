@@ -41,9 +41,52 @@ void loop() {
 
 In the above example, a flow sensor is assumed to be connected to the `INT0` pin. The corresponding object `Meter` is updated every `period` (in milliseconds, e.g. 1000ms).
 
-So ever measurement `period`, the current *flow rate* and the total *volume* are printed out.
+So every measurement `period`, the current *flow rate* and the total *volume* are printed out.
 
 See the complete source code of the [**Simple**](https://github.com/sekdiy/FlowMeter/blob/master/examples/Simple/Simple.ino) example (included with the library) for more.
+
+# Multi Sensor Example
+
+In this only slightly more complex example, *two* flow sensors are assumed to be connected to `INT0` and `INT1`, respectively. The corresponding objects are called `Meter1` and `Meter2` here.
+
+```c++
+void setup() {
+    // prepare serial communication
+    Serial.begin(9600);
+
+    // enable a call to the 'interrupt service handler' (ISR) on every rising edge at the interrupt pin
+    // do this setup step for every ISR you have defined, depending on how many interrupts you use
+    attachInterrupt(INT0, Meter1ISR, RISING);
+    attachInterrupt(INT1, Meter2ISR, RISING);
+
+    // sometimes initializing the gear generates some pulses that we should ignore
+    Meter1.reset();
+    Meter2.reset();
+}
+
+void loop() {
+    // wait between output updates
+    delay(period);
+
+    // process the (possibly) counted ticks
+    Meter1.tick(period);
+    Meter2.tick(period);
+
+    // output some measurement result
+    Serial.println("Meter 1 currently " + String(Meter1.getCurrentFlowrate()) + " l/min, " + String(Meter1.getTotalVolume())+ " l total.");
+    Serial.println("Meter 2 currently " + String(Meter2.getCurrentFlowrate()) + " l/min, " + String(Meter2.getTotalVolume())+ " l total.");
+
+    //
+    // any other code can go here
+    //
+}
+```
+
+It's easy to extend this approach to as many sensors as your board will provide interrupts for.
+
+See the complete source code of the [**Multi**](https://github.com/sekdiy/FlowMeter/blob/master/examples/Multi/Multi.ino) example (included with the library) for more.
+
+Thanks to [@highergroundstudio](https://github.com/highergroundstudio) for inspiring this example.
 
 # Simulation Example
 
