@@ -86,7 +86,7 @@ Please note that this is a *simplified* calibration procedure. It doesn't compen
 
 # 2. Calibration Example: Irrigation with FS400A
 
-For a garden irrigation project that uses rain water and a [submersible pump](https://en.wikipedia.org/wiki/Submersible_pump) (Husqvarna/Gardena [1742](http://www.gardena.com/ca/en/water-management/irrigation-pump/comfort-rain-water-tank-4000-2-automatic/)), I needed a way to determine the amount of water that was distributed through a number of [solenoid valves](https://en.wikipedia.org/wiki/Solenoid_valve) (Baccara [Geva 75](http://www.baccara-geva.com/BaccaraIsrael/userdata/SendFile.asp?DBID=1&LNGID=1&GID=807) 1").
+For a garden irrigation project that uses rain water and a [submersible pump](https://en.wikipedia.org/wiki/Submersible_pump) (Husqvarna/Gardena [1742](https://www.gardena.com/ca-en/search-page/?searchText=1742-61)), I needed a way to determine the amount of water that was distributed through a number of [solenoid valves](https://en.wikipedia.org/wiki/Solenoid_valve) (Baccara [Geva 75](https://www.baccara-geva.com/wp-content/uploads/2016/05/G75-S-Electric-3-4-2-2-W-NC-1.pdf) 1").
 
 I evaluated the [FS400A](Sensors#fs400a) and found it acceptable for this particular application. This section contains the journal of what I did and why.
 
@@ -132,16 +132,16 @@ The values at the boundaries even turned out to be the same, with the error (*1.
 
 The following table contains the results of my measurements and the calculated M-Factor values for calibration:
 
-| flow rate *Q* (l/min)               | 10   | 20     | 30 |
-|----------|---------------------------------|-----|-------|---|---|----|----|----|----|----|----|
-| actual volume *Va* (l)  | 30 | 30  | 30 |
-| nominal volume *Vn* (l) | 29.5 | 30.7 | 29.5 |
-| *MF* (*Va/Vn*)     | 1.0169491525 | 0.9976720984 | 1.0169491525 |
+| flow rate *Q* (l/min)		| 10			| 20			| 30			|
+|---------------------------|---------------|---------------|---------------|
+| actual volume *Va* (l)	| 30			| 30			| 30			|
+| nominal volume *Vn* (l)	| 29.5			| 30.7			| 29.5			|
+| *MF* (*Va/Vn*)			| 1.0169491525	| 0.9976720984	| 1.0169491525	|
 
-Since the **FlowMeter** library requires ten data points instead of the given three, the missing seven points have to be interpolated.
+Since the **FlowMeter** library requires ten data points instead of the given three, we'll have to interpolate the missing seven points.
 
-It could be argued that, in an irrigation scenario, one could live with an error of 2%.
-In this case, the M-Factor values could even be ignored – provided that an individual K-Factor has been determined.
+Arguably, in an irrigation scenario, one could probably live with an error of 2%.
+In that case the M-Factor values could even be left at *unity* (i.e *1.0*).
 
 ## Final sensor properties
 
