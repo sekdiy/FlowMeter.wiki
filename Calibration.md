@@ -59,11 +59,11 @@ Use a value table in which you record all the data and derive the calibration fa
 
 A possible template (for use with water) could look like this, your values will vary:
 
-| flow rate Q (l/min)               | 2   | 4     | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
-|----------|---------------------------------|-----|-------|---|---|----|----|----|----|----|----|
+| flow rate Q (l/min)                   | 2   | 4     | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+|---------------------------------------|-----|-------|---|---|----|----|----|----|----|----|
 | actual volume Va (l) or mass Ma (kg)  | 0.3 | 0.45  |...|   |    |    |    |    |    |    |
 | nominal volume Vn (l) or mass Mn (kg) | 0.2 | 0.4   |   |   |    |    |    |    |    |    |
-| proportion MF (Va/Vn or Ma/Mn)     | 1.5 | 1.125 |   |   |    |    |    |    |    |... |
+| proportion MF (Va/Vn or Ma/Mn)        | 1.5 | 1.125 |   |   |    |    |    |    |    |... |
 
 ## Flow sensor properties
 
